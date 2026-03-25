@@ -73,7 +73,9 @@ flowchart TD
     D --> E([Platform — shared by all schools])
 
     style A fill:#cce5ff,stroke:#004085,color:#000
+    style B fill:#f8f9fa,stroke:#6c757d,color:#000
     style C fill:#fff3cd,stroke:#856404,color:#000
+    style D fill:#f8f9fa,stroke:#6c757d,color:#000
     style E fill:#d4edda,stroke:#28a745,color:#000
 ```
 
@@ -103,7 +105,13 @@ flowchart LR
         P3 --> P4([Reviewed and merged\ninto the platform])
     end
 
+    style W1 fill:#cce5ff,stroke:#004085,color:#000
+    style W2 fill:#cce5ff,stroke:#004085,color:#000
+    style W3 fill:#f8d7da,stroke:#721c24,color:#000
     style W4 fill:#f8d7da,stroke:#721c24,color:#000
+    style P1 fill:#cce5ff,stroke:#004085,color:#000
+    style P2 fill:#fff3cd,stroke:#856404,color:#000
+    style P3 fill:#cce5ff,stroke:#004085,color:#000
     style P4 fill:#d4edda,stroke:#28a745,color:#000
 ```
 
@@ -156,6 +164,12 @@ flowchart TD
     E --> I[Track 3 — RFC\nSubmit a written proposal for community review]
     F --> J[Security — Private\nReport confidentially via\nGitHub Private Reporting]
 
+    style A fill:#cce5ff,stroke:#004085,color:#000
+    style B fill:#f8f9fa,stroke:#6c757d,color:#000
+    style C fill:#f8f9fa,stroke:#6c757d,color:#000
+    style D fill:#f8f9fa,stroke:#6c757d,color:#000
+    style E fill:#f8f9fa,stroke:#6c757d,color:#000
+    style F fill:#f8f9fa,stroke:#6c757d,color:#000
     style G fill:#d4edda,stroke:#28a745,color:#000
     style H fill:#cce5ff,stroke:#004085,color:#000
     style I fill:#fff3cd,stroke:#856404,color:#000
@@ -243,14 +257,26 @@ sequenceDiagram
     participant GitHub
     participant Eduable
 
-    School->>GitHub: Logs bug report as an Issue
-    Eduable->>GitHub: Reviews and triages
-    Eduable->>GitHub: Marks issue as approved or needs discussion
-    School->>GitHub: Builds the fix in an isolated working copy
-    School->>GitHub: Submits fix for review (Pull Request)
-    GitHub->>GitHub: Automated checks run (tests, quality, security)
-    Eduable->>GitHub: 1 reviewer approves
-    Eduable->>GitHub: Fix is merged and goes live
+    rect rgb(204, 229, 255)
+        School->>GitHub: Logs bug report as an Issue
+    end
+    rect rgb(255, 243, 205)
+        Eduable->>GitHub: Reviews and triages
+        Eduable->>GitHub: Marks issue as approved or needs discussion
+    end
+    rect rgb(204, 229, 255)
+        School->>GitHub: Builds the fix in an isolated working copy
+        School->>GitHub: Submits fix for review (Pull Request)
+    end
+    rect rgb(248, 249, 250)
+        GitHub->>GitHub: Automated checks run (tests, quality, security)
+    end
+    rect rgb(255, 243, 205)
+        Eduable->>GitHub: 1 reviewer approves
+    end
+    rect rgb(212, 237, 218)
+        Eduable->>GitHub: Fix is merged and goes live
+    end
 ```
 
 ---
@@ -266,15 +292,27 @@ sequenceDiagram
     participant GitHub
     participant Eduable
 
-    School->>GitHub: Submits Feature Request as an Issue
-    Community->>GitHub: Other schools show support with 👍
-    Eduable->>GitHub: Monthly backlog review — weighs upvotes and strategy
-    Eduable->>GitHub: Marks as approved and adds to roadmap
-    School->>GitHub: Builds the feature in an isolated working copy
-    School->>GitHub: Submits changes for review (Pull Request)
-    GitHub->>GitHub: Automated checks run (tests, quality, security)
-    Eduable->>GitHub: 2 reviewers approve
-    Eduable->>GitHub: Feature is merged and goes live
+    rect rgb(204, 229, 255)
+        School->>GitHub: Submits Feature Request as an Issue
+        Community->>GitHub: Other schools show support with 👍
+    end
+    rect rgb(255, 243, 205)
+        Eduable->>GitHub: Monthly backlog review — weighs upvotes and strategy
+        Eduable->>GitHub: Marks as approved and adds to roadmap
+    end
+    rect rgb(204, 229, 255)
+        School->>GitHub: Builds the feature in an isolated working copy
+        School->>GitHub: Submits changes for review (Pull Request)
+    end
+    rect rgb(248, 249, 250)
+        GitHub->>GitHub: Automated checks run (tests, quality, security)
+    end
+    rect rgb(255, 243, 205)
+        Eduable->>GitHub: 2 reviewers approve
+    end
+    rect rgb(212, 237, 218)
+        Eduable->>GitHub: Feature is merged and goes live
+    end
 ```
 
 ---
@@ -290,16 +328,28 @@ sequenceDiagram
     participant GitHub
     participant Eduable
 
-    School->>GitHub: Submits RFC document as a proposal
-    Community->>GitHub: 2-week open comment period begins
-    Community->>GitHub: Schools leave feedback and questions
-    Eduable->>GitHub: Responds to comments and makes final call
-    Eduable->>GitHub: Approves or closes the RFC
-    School->>GitHub: Builds the implementation in an isolated working copy
-    School->>GitHub: Submits changes for review (Pull Request)
-    GitHub->>GitHub: Automated checks run (tests, quality, security)
-    Eduable->>GitHub: 2 reviewers approve (including 1 senior reviewer)
-    Eduable->>GitHub: Changes are merged and go live
+    rect rgb(204, 229, 255)
+        School->>GitHub: Submits RFC document as a proposal
+        Community->>GitHub: 2-week open comment period begins
+        Community->>GitHub: Schools leave feedback and questions
+    end
+    rect rgb(255, 243, 205)
+        Eduable->>GitHub: Responds to comments and makes final call
+        Eduable->>GitHub: Approves or closes the RFC
+    end
+    rect rgb(204, 229, 255)
+        School->>GitHub: Builds the implementation in an isolated working copy
+        School->>GitHub: Submits changes for review (Pull Request)
+    end
+    rect rgb(248, 249, 250)
+        GitHub->>GitHub: Automated checks run (tests, quality, security)
+    end
+    rect rgb(255, 243, 205)
+        Eduable->>GitHub: 2 reviewers approve (including 1 senior reviewer)
+    end
+    rect rgb(212, 237, 218)
+        Eduable->>GitHub: Changes are merged and go live
+    end
 ```
 
 ---
@@ -406,6 +456,19 @@ stateDiagram-v2
     Merged --> [*]
     ReadyForReview --> Closed: Does not meet standards
     Closed --> [*]
+
+    classDef school fill:#cce5ff,stroke:#004085,color:#000
+    classDef eduable fill:#fff3cd,stroke:#856404,color:#000
+    classDef success fill:#d4edda,stroke:#28a745,color:#000
+    classDef error fill:#f8d7da,stroke:#721c24,color:#000
+    classDef neutral fill:#f8f9fa,stroke:#6c757d,color:#000
+
+    class Draft school
+    class ReadyForReview neutral
+    class ChangesRequested school
+    class Approved eduable
+    class Merged success
+    class Closed error
 ```
 
 ---
@@ -459,13 +522,23 @@ sequenceDiagram
     participant Contributor as Contributor (School Developer)
     participant Reviewer as Reviewer (Eduable Team)
 
-    Contributor->>Reviewer: Submits completed changes for review
-    Reviewer->>Contributor: Reviews the submission
-    Reviewer->>Contributor: Requests improvements (if needed)
-    Contributor->>Reviewer: Makes improvements and resubmits
-    Reviewer->>Contributor: Approves the submission
-    Reviewer->>Reviewer: Makes the changes live
-    Reviewer->>Contributor: Working copy is cleaned up automatically
+    rect rgb(204, 229, 255)
+        Contributor->>Reviewer: Submits completed changes for review
+    end
+    rect rgb(255, 243, 205)
+        Reviewer->>Contributor: Reviews the submission
+        Reviewer->>Contributor: Requests improvements (if needed)
+    end
+    rect rgb(204, 229, 255)
+        Contributor->>Reviewer: Makes improvements and resubmits
+    end
+    rect rgb(255, 243, 205)
+        Reviewer->>Contributor: Approves the submission
+    end
+    rect rgb(212, 237, 218)
+        Reviewer->>Reviewer: Makes the changes live
+        Reviewer->>Contributor: Working copy is cleaned up automatically
+    end
 ```
 
 ---
@@ -572,10 +645,16 @@ flowchart TD
     H -- Yes --> I[Patch version bump]
     H -- No --> J[No version change needed]
 
+    style A fill:#cce5ff,stroke:#004085,color:#000
+    style B fill:#f8f9fa,stroke:#6c757d,color:#000
+    style C fill:#f8f9fa,stroke:#6c757d,color:#000
     style D fill:#fff3cd,stroke:#856404,color:#000
     style E fill:#f8d7da,stroke:#721c24,color:#000
+    style F fill:#f8f9fa,stroke:#6c757d,color:#000
     style G fill:#cce5ff,stroke:#004085,color:#000
+    style H fill:#f8f9fa,stroke:#6c757d,color:#000
     style I fill:#d4edda,stroke:#28a745,color:#000
+    style J fill:#f8f9fa,stroke:#6c757d,color:#000
 ```
 
 This project follows [Semantic Versioning](https://semver.org/): `MAJOR.MINOR.PATCH`
