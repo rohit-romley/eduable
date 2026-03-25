@@ -252,31 +252,24 @@ Once a proposal is submitted, here is what happens at each stage. The diagrams b
 A bug is reported, reviewed by Eduable, fixed by the contributing school, and merged after passing automated checks and one reviewer approval.
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'actorBkg': '#cce5ff', 'actorBorder': '#004085', 'actorTextColor': '#000000', 'activationBkgColor': '#fff3cd', 'activationBorderColor': '#856404'}}}%%
 sequenceDiagram
     participant School
     participant GitHub
     participant Eduable
 
-    rect rgb(204, 229, 255)
-        School->>GitHub: Logs bug report as an Issue
-    end
-    rect rgb(255, 243, 205)
-        Eduable->>GitHub: Reviews and triages
-        Eduable->>GitHub: Marks issue as approved or needs discussion
-    end
-    rect rgb(204, 229, 255)
-        School->>GitHub: Builds the fix in an isolated working copy
-        School->>GitHub: Submits fix for review (Pull Request)
-    end
-    rect rgb(248, 249, 250)
-        GitHub->>GitHub: Automated checks run (tests, quality, security)
-    end
-    rect rgb(255, 243, 205)
-        Eduable->>GitHub: 1 reviewer approves
-    end
-    rect rgb(212, 237, 218)
-        Eduable->>GitHub: Fix is merged and goes live
-    end
+    School->>GitHub: Logs bug report as an Issue
+    activate Eduable
+    Eduable->>GitHub: Reviews and triages
+    Eduable->>GitHub: Marks issue as approved or needs discussion
+    deactivate Eduable
+    School->>GitHub: Builds the fix in an isolated working copy
+    School->>GitHub: Submits fix for review (Pull Request)
+    GitHub->>GitHub: Automated checks run (tests, quality, security)
+    activate Eduable
+    Eduable->>GitHub: 1 reviewer approves
+    Eduable->>GitHub: Fix is merged and goes live
+    deactivate Eduable
 ```
 
 ---
@@ -286,33 +279,26 @@ sequenceDiagram
 A feature is proposed, upvoted by the community, reviewed by Eduable in the monthly backlog, built by the contributing school, and merged after automated checks and two reviewer approvals.
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'actorBkg': '#cce5ff', 'actorBorder': '#004085', 'actorTextColor': '#000000', 'activationBkgColor': '#fff3cd', 'activationBorderColor': '#856404'}}}%%
 sequenceDiagram
     participant School
     participant Community
     participant GitHub
     participant Eduable
 
-    rect rgb(204, 229, 255)
-        School->>GitHub: Submits Feature Request as an Issue
-        Community->>GitHub: Other schools show support with 👍
-    end
-    rect rgb(255, 243, 205)
-        Eduable->>GitHub: Monthly backlog review — weighs upvotes and strategy
-        Eduable->>GitHub: Marks as approved and adds to roadmap
-    end
-    rect rgb(204, 229, 255)
-        School->>GitHub: Builds the feature in an isolated working copy
-        School->>GitHub: Submits changes for review (Pull Request)
-    end
-    rect rgb(248, 249, 250)
-        GitHub->>GitHub: Automated checks run (tests, quality, security)
-    end
-    rect rgb(255, 243, 205)
-        Eduable->>GitHub: 2 reviewers approve
-    end
-    rect rgb(212, 237, 218)
-        Eduable->>GitHub: Feature is merged and goes live
-    end
+    School->>GitHub: Submits Feature Request as an Issue
+    Community->>GitHub: Other schools show support with 👍
+    activate Eduable
+    Eduable->>GitHub: Monthly backlog review — weighs upvotes and strategy
+    Eduable->>GitHub: Marks as approved and adds to roadmap
+    deactivate Eduable
+    School->>GitHub: Builds the feature in an isolated working copy
+    School->>GitHub: Submits changes for review (Pull Request)
+    GitHub->>GitHub: Automated checks run (tests, quality, security)
+    activate Eduable
+    Eduable->>GitHub: 2 reviewers approve
+    Eduable->>GitHub: Feature is merged and goes live
+    deactivate Eduable
 ```
 
 ---
@@ -322,34 +308,27 @@ sequenceDiagram
 An RFC is submitted, discussed by the community for two weeks, approved by Eduable, built by the contributing school, and merged after automated checks and two senior reviewer approvals.
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'actorBkg': '#cce5ff', 'actorBorder': '#004085', 'actorTextColor': '#000000', 'activationBkgColor': '#fff3cd', 'activationBorderColor': '#856404'}}}%%
 sequenceDiagram
     participant School
     participant Community
     participant GitHub
     participant Eduable
 
-    rect rgb(204, 229, 255)
-        School->>GitHub: Submits RFC document as a proposal
-        Community->>GitHub: 2-week open comment period begins
-        Community->>GitHub: Schools leave feedback and questions
-    end
-    rect rgb(255, 243, 205)
-        Eduable->>GitHub: Responds to comments and makes final call
-        Eduable->>GitHub: Approves or closes the RFC
-    end
-    rect rgb(204, 229, 255)
-        School->>GitHub: Builds the implementation in an isolated working copy
-        School->>GitHub: Submits changes for review (Pull Request)
-    end
-    rect rgb(248, 249, 250)
-        GitHub->>GitHub: Automated checks run (tests, quality, security)
-    end
-    rect rgb(255, 243, 205)
-        Eduable->>GitHub: 2 reviewers approve (including 1 senior reviewer)
-    end
-    rect rgb(212, 237, 218)
-        Eduable->>GitHub: Changes are merged and go live
-    end
+    School->>GitHub: Submits RFC document as a proposal
+    Community->>GitHub: 2-week open comment period begins
+    Community->>GitHub: Schools leave feedback and questions
+    activate Eduable
+    Eduable->>GitHub: Responds to comments and makes final call
+    Eduable->>GitHub: Approves or closes the RFC
+    deactivate Eduable
+    School->>GitHub: Builds the implementation in an isolated working copy
+    School->>GitHub: Submits changes for review (Pull Request)
+    GitHub->>GitHub: Automated checks run (tests, quality, security)
+    activate Eduable
+    Eduable->>GitHub: 2 reviewers approve (including 1 senior reviewer)
+    Eduable->>GitHub: Changes are merged and go live
+    deactivate Eduable
 ```
 
 ---
@@ -518,27 +497,22 @@ The Eduable team reviews every submission before it goes live. This section expl
 ### 9.1 Who Does What
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'actorBkg': '#cce5ff', 'actorBorder': '#004085', 'actorTextColor': '#000000', 'activationBkgColor': '#fff3cd', 'activationBorderColor': '#856404'}}}%%
 sequenceDiagram
     participant Contributor as Contributor (School Developer)
     participant Reviewer as Reviewer (Eduable Team)
 
-    rect rgb(204, 229, 255)
-        Contributor->>Reviewer: Submits completed changes for review
-    end
-    rect rgb(255, 243, 205)
-        Reviewer->>Contributor: Reviews the submission
-        Reviewer->>Contributor: Requests improvements (if needed)
-    end
-    rect rgb(204, 229, 255)
-        Contributor->>Reviewer: Makes improvements and resubmits
-    end
-    rect rgb(255, 243, 205)
-        Reviewer->>Contributor: Approves the submission
-    end
-    rect rgb(212, 237, 218)
-        Reviewer->>Reviewer: Makes the changes live
-        Reviewer->>Contributor: Working copy is cleaned up automatically
-    end
+    Contributor->>Reviewer: Submits completed changes for review
+    activate Reviewer
+    Reviewer->>Contributor: Reviews the submission
+    Reviewer->>Contributor: Requests improvements (if needed)
+    deactivate Reviewer
+    Contributor->>Reviewer: Makes improvements and resubmits
+    activate Reviewer
+    Reviewer->>Contributor: Approves the submission
+    Reviewer->>Reviewer: Makes the changes live
+    Reviewer->>Contributor: Working copy is cleaned up automatically
+    deactivate Reviewer
 ```
 
 ---
